@@ -1,9 +1,30 @@
-﻿int[] scores = { 60, 80, 40, 80, 90 };
+﻿int[] scores = new int[7];
 
+for (int i = 0; i < scores.Length; i++)
+{
+    Console.Write($"Результат {i + 1}: ");
+    scores[i] = Convert.ToInt32(Console.ReadLine());
+}
+
+Console.WriteLine("\n>>> Анализ результатов <<<\n");
 Console.WriteLine($"Сумма: {SumArray(scores)}");
 Console.WriteLine($"Минимум: {FindMin(scores)}");
 Console.WriteLine($"Максимум: {FindMax(scores)}");
-Console.WriteLine($"Количество 50+: {CountAtLeast(scores, 50)}");
+Console.WriteLine($"Результатов 50 и больше: {CountAtLeast(scores, 50)}");
+
+Console.Write("\nКакой результат найти: ");
+int target = Convert.ToInt32(Console.ReadLine());
+
+int foundIndex = FindIndex(scores, target);
+
+if (foundIndex == -1)
+{
+    Console.WriteLine("Результат не найден");
+}
+else
+{
+    Console.WriteLine($"Первый индекс: {foundIndex}");
+}
 
 int SumArray(int[] numbers)
 {
@@ -60,4 +81,17 @@ int FindMin(int[] numbers)
     }
 
     return min;
+}
+
+int FindIndex(int[] numbers, int target)
+{
+    for (int i = 0; i < numbers.Length; i++)
+    {
+        if (numbers[i] == target)
+        {
+            return i;
+        }
+    }
+
+    return -1;
 }
