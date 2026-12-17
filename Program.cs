@@ -95,3 +95,8 @@ int FindIndex(int[] numbers, int target)
 
     return -1;
 }
+// самостоятельные задания
+double CalculateAverage(int[] numbers)
+{
+    return (double)SumArray(numbers) / numbers.Length;
+}
